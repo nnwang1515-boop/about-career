@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#124789"><title>第一次看见自己 · 职业启蒙</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#124789}body{overflow:hidden;font-family:'PingFang SC',sans-serif}.home{position:relative;height:100svh;min-height:400px;overflow:hidden;isolation:isolate}.sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}.slogan{position:absolute;top:3.6%;left:2.25%;width:46.5%;margin:0;z-index:3}.slogan img{display:block;width:100%;height:auto}nav{opacity:.75;position:absolute;right:2.25%;top:3.55%;display:flex;align-items:center;gap:clamp(7px,.65vw,25px);z-index:5}.nav-item{display:flex;align-items:center;gap:clamp(7px,.65vw,25px);border:0;background:none;padding:3px 0;text-decoration:none;transition:transform .5s cubic-bezier(.2,.8,.2,1);cursor:pointer;will-change:transform}.nav-item .label{width:5.1vw;height:auto;display:block}.marker{width:1.12vw;aspect-ratio:1;display:block;background:#fff;transition:transform .4s,box-shadow .4s}.nav-item:hover .marker{transform:rotate(90deg);box-shadow:0 0 22px #ffffff80}.nav-item:focus-visible{outline:2px solid white;outline-offset:8px}.explore{position:absolute;width:100%;bottom:-1px;left:0;z-index:2;animation:float 7s ease-in-out infinite;transform-origin:bottom center;pointer-events:none}.explore img{display:block;width:100%;height:auto}.blocks{position:absolute;inset:0;pointer-events:none;z-index:1}.block{position:absolute;top:0;left:var(--x);width:clamp(18px,2.24vw,86px);aspect-ratio:1;background:white;animation:fall var(--duration) linear infinite;animation-delay:var(--delay);will-change:transform}.block:after{content:'';position:absolute;width:100%;height:100%;background:#fff;left:100%;top:100%;display:var(--pair,none)}@keyframes fall{from{transform:translateY(-15vh)}to{transform:translateY(115vh)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}.notice{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);color:white;background:#0a2d65cc;padding:18px 25px;font-size:14px;backdrop-filter:blur(12px);z-index:8;line-height:1.8}.notice[hidden]{display:none}@media(max-width:700px){.slogan{top:5%;left:5%;width:86%}nav{top:26%;left:5%;right:5%;justify-content:space-between;gap:7px}.nav-item{gap:6px}.nav-item .label{width:12vw}.marker{width:6px}.sky{object-position:61% center}.explore{width:155%;left:-27.5%}.block{width:22px}}@media(prefers-reduced-motion:reduce){.block,.explore{animation:none}.block{top:var(--static)}.nav-item{transition:none}}
+html,body,body *{cursor:url("assets/home/star-cursor.png") 12 12,auto!important}
+
+html,body{height:auto;overflow-x:hidden;overflow-y:auto}body{height:200svh}.home{position:fixed;inset:0;width:100%;height:100svh;min-height:0}.sky{position:absolute}.slogan,nav,.blocks{translate:0 calc(-1px * var(--travel,0));will-change:translate}.explore{animation:none;bottom:auto;top:calc(100% - var(--explore-height,20vw));translate:0 calc(-1px * var(--travel,0));will-change:translate}.journey{position:absolute;top:calc(172.2svh - var(--explore-height,20vw));left:50%;translate:-50% calc(-1px * var(--travel,0));display:flex;flex-direction:column;align-items:center;gap:3.2svh;z-index:4;text-decoration:none}.journey .avatar{display:block;width:6.13vw;height:auto}.journey .start{display:block;width:4.43vw;height:auto;opacity:.8}.journey:focus-visible{outline:2px solid white;outline-offset:15px}.journey:hover .avatar{filter:brightness(1.12)}.scrolled .block{animation-play-state:paused}@media(max-width:700px){.journey .avatar{width:18.4vw}.journey .start{width:14vw}.journey{gap:3svh}}
+
+.explore{width:100%;left:0}.explore img{width:100%;height:auto;object-fit:contain}.type-line{display:flex;width:100%;height:auto;align-items:flex-start}.type-line+.type-line{margin-top:3.14%}.glyph{display:block;flex-shrink:0;opacity:0;animation:glyph-in .24s ease both;animation-delay:calc(var(--order)*.1s + .3s)}.slogan .glyph img{display:block;width:100%;height:auto}@keyframes glyph-in{from{opacity:0;filter:blur(2px)}to{opacity:1;filter:blur(0)}}@media(prefers-reduced-motion:reduce){.glyph{animation:none;opacity:1}}
+
+.avatar-shell{position:relative;display:block;border-radius:50%;isolation:isolate;--light:.35;--angle:135deg;--mx:50%;--my:30%;transition:filter .25s;filter:drop-shadow(0 0 10px rgb(255 255 255 / calc(var(--light)*.16)))}.avatar-shell:before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at var(--mx) var(--my),rgb(255 255 255 / .5),transparent 44%);opacity:var(--light);pointer-events:none;z-index:2}.avatar-shell:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:conic-gradient(from var(--angle),#ffffff12,#ffffff25 32%,#fff 48%,#ffffff35 58%,#ffffff12 76%);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;opacity:calc(.35 + var(--light)*.65);pointer-events:none;z-index:3}.journey .avatar{border-radius:50%;background:#ffffff0a}.journey:hover .avatar{filter:none}.journey:focus-visible .avatar-shell{--light:1}
+.glyph{animation:none;opacity:0;transition:opacity .16s ease,filter .16s ease;filter:blur(2px)}.glyph.visible{opacity:1;filter:blur(0)}@media(prefers-reduced-motion:reduce){.glyph{opacity:1;filter:none;transition:none}}
+</style><style>@view-transition{navigation:auto}::view-transition-old(root){animation:page-out .16s ease-out both}::view-transition-new(root){animation:page-in .2s ease-out both}@keyframes page-out{to{opacity:0}}@keyframes page-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}</style><script defer src="assets/navigation.js"></script><link rel="prefetch" href="self.html"><style>@view-transition{navigation:auto}::view-transition-old(root){animation:nav-out .12s ease-out both}::view-transition-new(root){animation:nav-in .16s ease-out both}@keyframes nav-out{to{opacity:0}}@keyframes nav-in{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}</style></head>
+<body><main class="home" aria-label="职业启蒙首页"><img class="sky" src="assets/home/sky.webp" alt="" fetchpriority="high"><h1 class="slogan"><span class="type-line"><span class="glyph" style="--order:0;width:11.210762331838566%"><img src="assets/home/glyph-0-0.png" alt="你"></span><span class="glyph" style="--order:1;width:11.210762331838566%"><img src="assets/home/glyph-0-1.png" alt="不"></span><span class="glyph" style="--order:2;width:11.210762331838566%"><img src="assets/home/glyph-0-2.png" alt="是"></span><span class="glyph" style="--order:3;width:11.210762331838566%"><img src="assets/home/glyph-0-3.png" alt="没"></span><span class="glyph" style="--order:4;width:11.210762331838566%"><img src="assets/home/glyph-0-4.png" alt="有"></span><span class="glyph" style="--order:5;width:11.210762331838566%"><img src="assets/home/glyph-0-5.png" alt="方"></span><span class="glyph" style="--order:6;width:11.210762331838566%"><img src="assets/home/glyph-0-6.png" alt="向"></span></span><span class="type-line"><span class="glyph" style="--order:7;width:11.210762331838566%"><img src="assets/home/glyph-1-0.png" alt="你"></span><span class="glyph" style="--order:8;width:11.210762331838566%"><img src="assets/home/glyph-1-1.png" alt="是"></span><span class="glyph" style="--order:9;width:11.210762331838566%"><img src="assets/home/glyph-1-2.png" alt="第"></span><span class="glyph" style="--order:10;width:11.210762331838566%"><img src="assets/home/glyph-1-3.png" alt="一"></span><span class="glyph" style="--order:11;width:11.210762331838566%"><img src="assets/home/glyph-1-4.png" alt="次"></span><span class="glyph" style="--order:12;width:11.210762331838566%"><img src="assets/home/glyph-1-5.png" alt="看"></span><span class="glyph" style="--order:13;width:11.210762331838566%"><img src="assets/home/glyph-1-6.png" alt="见"></span><span class="glyph" style="--order:14;width:11.210762331838566%"><img src="assets/home/glyph-1-7.png" alt="自"></span><span class="glyph" style="--order:15;width:10.31390134529148%"><img src="assets/home/glyph-1-8.png" alt="己"></span></span></h1><nav aria-label="主导航"></nav><div class="blocks" aria-hidden="true"></div><div class="explore" aria-hidden="true"><img src="assets/home/explore.webp" alt=""></div><a class="journey" href="self.html" aria-label="启程"><span class="avatar-shell"><img class="avatar" src="assets/home/avatar.png" alt="像素女孩头像"></span><img class="start" src="assets/home/start.png" alt="启程"></a><div class="notice" role="status" hidden></div></main>
+<script>
+const entries=[['自我觉察','self','self.html'],['优势识别','strength',null],['职业探索','career','career.html'],['求职行动','action','action.html'],['我的档案','profile','profile.html']];
+const nav=document.querySelector('nav');let timer;
+entries.forEach(([name,image,url])=>{const a=document.createElement(url?'a':'button');a.className='nav-item';a.setAttribute('aria-label',name);if(url)a.href=url;else{a.type='button';a.onclick=()=>{const n=document.querySelector('.notice');n.textContent=name+'页面正在准备中';n.hidden=false;clearTimeout(timer);timer=setTimeout(()=>n.hidden=true,2200)}}a.innerHTML=`<span class="marker" aria-hidden="true"></span><img class="label" src="assets/home/${image}.png" alt="${name}">`;nav.append(a);a.addEventListener('pointermove',e=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=a.getBoundingClientRect();a.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.35}px)`});a.addEventListener('pointerleave',()=>a.style.transform='')});
+const field=document.querySelector('.blocks');for(let i=0;i<9;i++){const b=document.createElement('span');b.className='block';b.style.cssText=`--x:${i===0?0:Math.random()*98}%;--duration:${30+Math.random()*32}s;--delay:-${Math.random()*60}s;--static:${15+Math.random()*65}%;--pair:${i===0?'block':'none'}`;field.append(b)}
+
+const hero=document.querySelector('.home'),exploreImage=document.querySelector('.explore img');
+function updateScroll(){
+ const height=hero.clientHeight,max=document.documentElement.scrollHeight-innerHeight;
+ const progress=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+ const imageHeight=exploreImage.getBoundingClientRect().height;
+ hero.style.setProperty('--explore-height',imageHeight+'px');
+ const travel=Math.max(0,height-imageHeight);
+ hero.style.setProperty('--travel',progress*travel);
+ const journey=document.querySelector('.journey');
+ journey.style.top=(height+Math.max(40,height*.08)-progress*(height+Math.max(40,height*.08)-height*.722))+'px';
+ journey.style.translate='-50% 0';
+ document.body.classList.toggle('scrolled',progress>0);
+}
+addEventListener('scroll',updateScroll,{passive:true});addEventListener('resize',updateScroll);exploreImage.addEventListener('load',updateScroll);updateScroll();
+
+
+const avatarShell=document.querySelector('.avatar-shell');
+addEventListener('pointermove',event=>{
+ if(event.pointerType==='touch'||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const r=avatarShell.getBoundingClientRect(),dx=event.clientX-r.left-r.width/2,dy=event.clientY-r.top-r.height/2;
+ const distance=Math.max(0,Math.hypot(dx,dy)-r.width/2),strength=Math.max(0,1-distance/250);
+ avatarShell.style.setProperty('--light',.35+.65*strength);
+ avatarShell.style.setProperty('--angle',(Math.atan2(dy,dx)*180/Math.PI+90-172.8)+'deg');
+ avatarShell.style.setProperty('--mx',Math.max(0,Math.min(100,(event.clientX-r.left)/r.width*100))+'%');
+ avatarShell.style.setProperty('--my',Math.max(0,Math.min(100,(event.clientY-r.top)/r.height*100))+'%');
+},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>avatarShell.style.setProperty('--light',.35));
+
+const sloganGlyphs=[...document.querySelectorAll('.glyph')];
+const typingMotion=matchMedia('(prefers-reduced-motion:reduce)');
+let sloganTimer,sloganCount=0,sloganDeleting=false;
+function typeSlogan(){
+ if(typingMotion.matches){sloganGlyphs.forEach(g=>g.classList.add('visible'));return;}
+ if(sloganDeleting){
+  sloganCount--;sloganGlyphs[sloganCount].classList.remove('visible');
+  if(sloganCount===0){sloganDeleting=false;sloganTimer=setTimeout(typeSlogan,650);return;}
+  sloganTimer=setTimeout(typeSlogan,70);
+ }else{
+  sloganGlyphs[sloganCount].classList.add('visible');sloganCount++;
+  if(sloganCount===sloganGlyphs.length){sloganDeleting=true;sloganTimer=setTimeout(typeSlogan,1500);return;}
+  sloganTimer=setTimeout(typeSlogan,100);
+ }
+}
+typingMotion.addEventListener('change',()=>{clearTimeout(sloganTimer);sloganCount=0;sloganDeleting=false;sloganGlyphs.forEach(g=>g.classList.remove('visible'));typeSlogan()});
+sloganTimer=setTimeout(typeSlogan,300);
+</script></body></html>
