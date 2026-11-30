@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>经验资料夹 · 历史收藏</title><link rel="stylesheet" href="assets/pages/style.css"><style>
+.collection:not(.is-empty){columns:3 240px;column-gap:24px}.collection article{break-inside:avoid;margin-bottom:24px;overflow-wrap:anywhere}.collection h2{margin-top:10px}.collection p{white-space:pre-wrap}.collection .button{margin-right:0}
+</style><script defer src="assets/navigation.js"></script></head>
+<body><header><img src="assets/pages/career.png" alt="职业探索"><nav><a href="career.html">返回职业探索</a></nav></header>
+<main><h1>经验资料夹</h1><p class="lead">历史收藏</p><section class="collection" aria-label="历史收藏"></section></main>
+<script>
+const collection = document.querySelector('.collection');
+let sources = [];
+try {
+  const saved = JSON.parse(localStorage.getItem('career-sources'));
+  if (Array.isArray(saved)) sources = saved.filter(item => item && typeof item === 'object');
+} catch {}
+for (const source of sources) {
+  const card = document.createElement('article');
+  card.className = 'panel';
+  const heading = document.createElement('h2');
+  heading.textContent = source.title;
+  const category = document.createElement('div');
+  category.className = 'muted';
+  category.textContent = [source.role, source.type].filter(Boolean).join(' · ');
+  card.append(category, heading);
+  if (source.note) {
+    const note = document.createElement('p');
+    note.textContent = source.note;
+    card.append(note);
+  }
+  try {
+    const url = new URL(source.url);
+    if (['https:', 'http:'].includes(url.protocol)) {
+      const link = document.createElement('a');
+      link.className = 'button';
+      link.href = url.href;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = '查看原文';
+      card.append(link);
+    }
+  } catch {}
+  collection.append(card);
+}
+if (!sources.length) {
+  collection.classList.add('is-empty');
+  collection.textContent = '暂无收藏，可以返回职业探索收录资料。';
+}
+</script></body></html>
